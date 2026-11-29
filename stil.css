@@ -201,3 +201,11 @@ main [id] { scroll-margin-top: 60px; }
 /* Fußzeile: Sternchen zwischen den Einträgen, Schrägstrich zwischen DE/EN-Link, solange keine Sprache gewählt ist */
 .fuss > * + *::before { content: '✦'; display: inline-block; margin-right: 24px; color: var(--dim); opacity: .6; text-decoration: none; }
 html:not(.wahl) .fuss [lang='de'] + [lang='en']::before { content: '/'; display: inline-block; margin: 0 6px; color: var(--dim); text-decoration: none; }
+/* Fußzeile passt sich an: Die eine Zeile mit Sternen gibt es nur, wo sie sicher ganz hineinpasst (ab 1000px, auch mit beiden Sprachen). Darunter stehen die Einträge mittig untereinander und brechen bei Bedarf um */
+@media (max-width: 999px) {
+  .fuss { flex-direction: column; flex-wrap: nowrap; justify-content: center; gap: 6px; padding-top: 22px; padding-bottom: max(30px, env(safe-area-inset-bottom)); padding-right: max(18px, env(safe-area-inset-right)); text-align: center; }
+  .fuss > * { max-width: 100%; overflow-wrap: anywhere; }
+  .fuss .rechts { margin-left: 0; }
+  .fuss > * + *::before { content: none; }
+  .fuss a { display: inline-block; padding: 8px 2px; }
+}
