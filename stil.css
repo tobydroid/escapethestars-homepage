@@ -116,10 +116,10 @@ html.wahl[data-sprache='de'] [lang='en']:not(html), html.wahl[data-sprache='en']
 .fakten li { background: rgba(22, 21, 20, 0.85); border: 1px solid var(--edge); border-radius: 2px; padding: 4px 11px; font-size: 15px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--dim); }
 @media (max-width: 700px) {
   .hero { min-height: 0; align-items: stretch; }
-  .hero > img { position: relative; height: auto; aspect-ratio: 4 / 3; object-position: 80% 50%; }
-  .hero::before { background: linear-gradient(transparent 30%, rgba(7, 5, 12, 0.95) 52%, rgba(11, 10, 9, 0.98)); }
+  .hero > img { position: relative; height: auto; aspect-ratio: 4 / 3; object-position: 58% 50%; }
+  .hero::before { background: linear-gradient(transparent 38%, rgba(7, 5, 12, 0.95) 56%, rgba(11, 10, 9, 0.98)); }
   .hero { display: block; }
-  .hero-text { margin-top: -90px; padding: 0 18px 44px; }
+  .hero-text { margin-top: -36px; padding: 0 18px 44px; }
 }
 
 /* Screenshots: Handys mit Rahmen, waagerecht wischbar */
@@ -137,7 +137,7 @@ html.wahl[data-sprache='de'] [lang='en']:not(html), html.wahl[data-sprache='en']
 .download > h2, .download > .vorspann { margin-left: auto !important; margin-right: auto !important; }
 .download .platte { max-width: 640px; margin: 0 auto; display: grid; gap: 14px; justify-items: center; }
 .download .knoepfe { justify-content: center; }
-.download img.schiff { width: min(720px, 100%); margin: -20px auto 0; filter: drop-shadow(0 20px 40px rgba(0, 0, 0, 0.8)); }
+.download img.erde { display: block; width: min(460px, 86%); margin: 0 auto -30px; }
 .leiste nav { display: flex; gap: 18px; margin-left: 18px; }
 .leiste nav a { color: var(--dim); text-decoration: none; font-weight: 600; font-size: 16px; letter-spacing: 0.06em; text-transform: uppercase; }
 .leiste nav a:hover { color: var(--bone); }
@@ -200,3 +200,6 @@ html.wahl[data-sprache='de'] [lang='en']:not(html), html.wahl[data-sprache='en']
 main [id] { scroll-margin-top: 60px; }
 .download .felder { grid-template-columns: repeat(3, minmax(0, 1fr)); } .download .felder dd { font-size: clamp(15px, 4vw, 26px); white-space: nowrap; }
 .download .felder { gap: 6px; } .download .felder > div { padding: 8px 6px 10px; } .download .platte { padding-left: 16px; padding-right: 16px; }
+/* Fußzeile: Sternchen zwischen den Einträgen, Schrägstrich zwischen DE/EN-Link, solange keine Sprache gewählt ist */
+.fuss > * + *::before { content: '✦'; display: inline-block; margin-right: 24px; color: var(--dim); opacity: .6; text-decoration: none; }
+html:not(.wahl) .fuss [lang='de'] + [lang='en']::before { content: '/'; display: inline-block; margin: 0 6px; color: var(--dim); text-decoration: none; }
