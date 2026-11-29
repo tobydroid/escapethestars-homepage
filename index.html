@@ -1,0 +1,202 @@
+<!doctype html>
+<!--
+  Startseite von Escape the Stars IDLE: stellt das Spiel vor, zeigt Screenshots und sagt, wo es das Spiel gibt.
+  Deutsch und Englisch (Umschalter oben rechts, sprache.js). Stil wie im Spiel (stil.css).
+  Impressum und Datenschutz sind nur klein in der Fußzeile verlinkt (impressum.html, datenschutz.html).
+  Google verlangt für das Organisationskonto der Play Console eine Webseite; diese Seite ist sie.
+  Name, E-Mail und Discord-Link müssen zu src/links.ts passen, das prüft tests/website.test.ts.
+  Sobald das Spiel im Play Store ist: die „Bald bei Google Play“-Knöpfe durch das offizielle Google-Play-Badge
+  mit Link auf die Store-Seite ersetzen (Badge-Richtlinien von Google beachten) und den Hinweis darunter streichen.
+  Screenshots: screenshots/<de|en>-<menü>.webp, Handyformat 412 × 892, aus dem Spiel nach etwa 2,5 Tagen Spielzeit (Shuttle, 3 Sprünge; Stand aus sim/run.ts), damit nichts gespoilert wird. Nur Drohne und Shuttle offen zeigen.
+-->
+<html lang="de" class="wahl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Escape the Stars IDLE · Aus Schrott zum Schlachtschiff</title>
+<meta name="titel-de" content="Escape the Stars IDLE · Aus Schrott zum Schlachtschiff">
+<meta name="titel-en" content="Escape the Stars IDLE · From scrap to battleship">
+<meta name="description" content="Von Aliens entführt, in einer Schrottdrohne entkommen: Baue in Escape the Stars IDLE aus Schrott ein Schlachtschiff. Idle-Spiel für Android, ohne Werbung.">
+<meta name="theme-color" content="#0b0a09">
+<meta property="og:title" content="Escape the Stars IDLE">
+<meta property="og:description" content="Abducted by aliens, escaped in a scrap drone. Build a battleship from scrap. Idle game for Android, no ads. / Von Aliens entführt: Baue aus Schrott ein Schlachtschiff.">
+<meta property="og:image" content="bilder/teilen.jpg">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.png">
+<link rel="preload" href="schrift/stencil-800.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="bilder/hero.webp" as="image">
+<link rel="stylesheet" href="stil.css">
+<script src="sprache.js"></script>
+</head>
+<body>
+<div class="all" aria-hidden="true"></div>
+
+<header class="leiste">
+  <a class="marke" href="index.html"><img src="icon.png" alt="" width="34" height="34">Escape the Stars</a>
+  <nav lang="de" aria-label="Seitenbereiche"><a href="#spiel">Das Spiel</a><a href="#bilder">Screenshots</a><a href="#download">Download</a></nav>
+  <nav lang="en" aria-label="Sections"><a href="#spiel">The game</a><a href="#bilder">Screenshots</a><a href="#download">Download</a></nav>
+  <div class="sprachwahl" role="group" aria-label="Sprache / Language">
+    <button type="button" data-wahl="de" aria-pressed="true">DE</button>
+    <button type="button" data-wahl="en" aria-pressed="false">EN</button>
+  </div>
+</header>
+
+<main>
+<!-- ---------- Hero ---------- -->
+<section class="hero">
+  <img src="bilder/hero.webp" width="1920" height="1088" alt="Die rostige Schrottdrohne flieht vor einem riesigen Alien-Mutterschiff durch eine lila Galaxie" lang="de" fetchpriority="high">
+  <img src="bilder/hero.webp" width="1920" height="1088" alt="The rusty scrap drone flees from a huge alien mothership through a purple galaxy" lang="en" fetchpriority="high">
+  <div class="hero-text">
+    <span class="chip">Idle · Android</span>
+    <h1>Escape<span>the Stars</span></h1>
+    <p class="kurz" lang="de">Von Aliens entführt. In einer Schrottdrohne entkommen. Jetzt baust du dir daraus ein Schlachtschiff.</p>
+    <p class="kurz" lang="en">Abducted by aliens. Escaped in a scrap drone. Now you turn it into a battleship.</p>
+    <div class="knoepfe">
+      <a class="btn" href="#download" lang="de">Herunterladen</a>
+      <a class="btn" href="#download" lang="en">Download</a>
+      <a class="btn alien" href="https://discord.gg/UJYEcutspw"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M19.5 5.3A17 17 0 0 0 15.3 4l-.5 1.1a15.6 15.6 0 0 0-5.6 0L8.7 4a17 17 0 0 0-4.2 1.3C1.8 9.3 1.1 13.2 1.4 17a17 17 0 0 0 5.2 2.6l1.1-1.8c-.6-.2-1.2-.5-1.8-.9l.4-.3a12.2 12.2 0 0 0 11.4 0l.4.3c-.6.4-1.2.7-1.8.9l1.1 1.8a17 17 0 0 0 5.2-2.6c.4-4.4-.7-8.3-3.1-11.7M8.7 14.7c-1 0-1.9-1-1.9-2.1s.8-2.1 1.9-2.1 1.9 1 1.9 2.1-.8 2.1-1.9 2.1m6.6 0c-1 0-1.9-1-1.9-2.1s.8-2.1 1.9-2.1 1.9 1 1.9 2.1-.8 2.1-1.9 2.1"/></svg>Discord</a>
+    </div>
+    <ul class="fakten" lang="de"><li>Kostenlos</li><li>Keine Werbung</li><li>Läuft offline weiter</li><li>Deutsch &amp; Englisch</li></ul>
+    <ul class="fakten" lang="en"><li>Free</li><li>No ads</li><li>Progress while offline</li><li>English &amp; German</li></ul>
+  </div>
+</section>
+
+<div class="band" aria-hidden="true"></div>
+
+<!-- ---------- Das Spiel ---------- -->
+<section class="abschnitt dunkel" id="spiel">
+  <h2 lang="de">Das Spiel</h2>
+  <h2 lang="en">The game</h2>
+  <div class="platte logbuch" lang="de" style="margin:0 0 28px">
+    <p class="stempel">Logbuch · Eintrag 001</p>
+    <p class="titel">Die Flucht beginnt mit einem Schraubenschlüssel</p>
+    <p>Eben noch auf der Erde, jetzt in einer Zelle an Bord eines Alien-Schiffs. Du brichst aus, schlägst dich zum Hangar durch und springst in das Erstbeste, das fliegt: eine klapprige Wartungsdrohne, mehr Rost als Blech.</p>
+    <p>Draußen treibt Schrott, so weit das Auge reicht. Für dich ist das kein Müll. Es ist Rumpf, Antrieb, Waffen und Schilde. Sammle ihn, baue an, und mach aus deiner Drohne Stück für Stück ein Schiff, vor dem die Sterne zittern.</p>
+  </div>
+  <div class="platte logbuch" lang="en" style="margin:0 0 28px">
+    <p class="stempel">Logbook · Entry 001</p>
+    <p class="titel">The escape starts with a wrench</p>
+    <p>One moment you were on Earth, the next you wake up in a cell aboard an alien ship. You break out, fight your way to the hangar and jump into the first thing that flies: a rattling maintenance drone, more rust than metal.</p>
+    <p>Outside, scrap drifts as far as the eye can see. To you it isn't junk. It is hull, engines, weapons and shields. Collect it, build on, and turn your drone piece by piece into a ship that makes the stars tremble.</p>
+  </div>
+  <p class="vorspann" lang="de">Escape the Stars ist ein Idle-Spiel für kurze Runden: ein paar Minuten am Tag, einhändig, auch nebenbei. Dein Schiff arbeitet weiter, während das Spiel geschlossen ist.</p>
+  <p class="vorspann" lang="en">Escape the Stars is an idle game for short sessions: a few minutes a day, one-handed, on the side. Your ship keeps working while the game is closed.</p>
+  <div class="raster">
+    <div class="platte"><img src="bilder/symbol-piraten.webp" alt="" width="56" height="56" loading="lazy">
+      <p class="titel" lang="de">Missionen</p><p class="titel" lang="en">Missions</p>
+      <p class="sub" lang="de">Schick dein Schiff zu Trümmerfeldern, Eismonden und Gefangenentransporten. Je stärker es ist, desto größer die Beute.</p>
+      <p class="sub" lang="en">Send your ship to debris fields, ice moons and prisoner transports. The stronger it is, the bigger the loot.</p></div>
+    <div class="platte"><img src="bilder/symbol-teile.webp" alt="" width="56" height="56" loading="lazy">
+      <p class="titel" lang="de">Werkstatt</p><p class="titel" lang="en">Workshop</p>
+      <p class="sub" lang="de">Aus Rohstoffen werden Bauteile. Aus Bauteilen werden Rumpf, Antrieb, Waffen, Schilde und Brücke.</p>
+      <p class="sub" lang="en">Raw materials become parts. Parts become hull, engines, weapons, shields and bridge.</p></div>
+    <div class="platte"><img src="bilder/symbol-akku.webp" alt="" width="56" height="56" loading="lazy">
+      <p class="titel" lang="de">Hypersprung</p><p class="titel" lang="en">Hyperjump</p>
+      <p class="sub" lang="de">Lade den Sprungakku und spring in eine neue Galaxie. Wer länger wartet, nimmt mehr Dunkle Materie mit.</p>
+      <p class="sub" lang="en">Charge the jump battery and leap into a new galaxy. Wait longer and you bring more Dark Matter along.</p></div>
+    <div class="platte"><img src="bilder/symbol-materie.webp" alt="" width="56" height="56" loading="lazy">
+      <p class="titel" lang="de">Dunkle Materie</p><p class="titel" lang="en">Dark Matter</p>
+      <p class="sub" lang="de">Sie bleibt nach jedem Sprung und schaltet dauerhafte Fähigkeiten frei. So kommst du jedes Mal weiter.</p>
+      <p class="sub" lang="en">It stays after every jump and unlocks permanent abilities, so you get further every time.</p></div>
+    <div class="platte"><img src="bilder/symbol-uhr.webp" alt="" width="56" height="56" loading="lazy">
+      <p class="titel" lang="de">Jeden Tag Fortschritt</p><p class="titel" lang="en">Progress every day</p>
+      <p class="sub" lang="de">Jeden Tag gibt es etwas Neues zu kaufen. Kein tagelanges Warten auf ein einziges Upgrade.</p>
+      <p class="sub" lang="en">There is something new to buy every day. No waiting for days on a single upgrade.</p></div>
+  </div>
+</section>
+
+<!-- ---------- Screenshots ---------- -->
+<section class="abschnitt" id="bilder">
+  <h2>Screenshots</h2>
+  <p class="vorspann" lang="de">So sieht es an Bord aus. Alle Bilder stammen direkt aus dem Spiel.</p>
+  <p class="vorspann" lang="en">This is what life on board looks like. Every image is taken straight from the game.</p>
+  <div class="galerie" lang="de">
+    <figure><div class="telefon"><img src="screenshots/de-missionen.webp" width="412" height="892" alt="Screenshot: Missionen" loading="lazy"></div><figcaption><b>Missionen</b><span>Schick dein Schiff los und sammle Schrott und Rohstoffe.</span></figcaption></figure>
+    <figure><div class="telefon"><img src="screenshots/de-schiff.webp" width="412" height="892" alt="Screenshot: Schiff" loading="lazy"></div><figcaption><b>Schiff</b><span>Rüste Rumpf, Antrieb, Waffen und Schilde auf.</span></figcaption></figure>
+    <figure><div class="telefon"><img src="screenshots/de-werkstatt.webp" width="412" height="892" alt="Screenshot: Werkstatt" loading="lazy"></div><figcaption><b>Werkstatt</b><span>Baue aus Rohstoffen die Teile für dein Schiff.</span></figcaption></figure>
+    <figure><div class="telefon"><img src="screenshots/de-decks.webp" width="412" height="892" alt="Screenshot: Decks" loading="lazy"></div><figcaption><b>Decks</b><span>Dein Schiff im Schnitt. Mit jeder Klasse kommen neue Räume dazu.</span></figcaption></figure>
+    <figure><div class="telefon"><img src="screenshots/de-sprung.webp" width="412" height="892" alt="Screenshot: Hypersprung" loading="lazy"></div><figcaption><b>Hypersprung</b><span>Lade den Akku und spring in die nächste Galaxie.</span></figcaption></figure>
+  </div>
+  <div class="galerie" lang="en">
+    <figure><div class="telefon"><img src="screenshots/en-missionen.webp" width="412" height="892" alt="Screenshot: Missions" loading="lazy"></div><figcaption><b>Missions</b><span>Send your ship out and collect scrap and resources.</span></figcaption></figure>
+    <figure><div class="telefon"><img src="screenshots/en-schiff.webp" width="412" height="892" alt="Screenshot: Ship" loading="lazy"></div><figcaption><b>Ship</b><span>Upgrade hull, engines, weapons and shields.</span></figcaption></figure>
+    <figure><div class="telefon"><img src="screenshots/en-werkstatt.webp" width="412" height="892" alt="Screenshot: Workshop" loading="lazy"></div><figcaption><b>Workshop</b><span>Turn raw materials into parts for your ship.</span></figcaption></figure>
+    <figure><div class="telefon"><img src="screenshots/en-decks.webp" width="412" height="892" alt="Screenshot: Decks" loading="lazy"></div><figcaption><b>Decks</b><span>Your ship in cross-section. Every class adds new rooms.</span></figcaption></figure>
+    <figure><div class="telefon"><img src="screenshots/en-sprung.webp" width="412" height="892" alt="Screenshot: Hyperjump" loading="lazy"></div><figcaption><b>Hyperjump</b><span>Charge the battery and leap to the next galaxy.</span></figcaption></figure>
+  </div>
+  <p class="wisch" lang="de">← Wischen für mehr →</p>
+  <p class="wisch" lang="en">← Swipe for more →</p>
+</section>
+
+<!-- ---------- Werft ---------- -->
+<section class="abschnitt dunkel">
+  <h2 lang="de">Zwölf Klassen. Ein Ziel.</h2>
+  <h2 lang="en">Twelve classes. One goal.</h2>
+  <p class="vorspann" lang="de">Jede neue Schiffsklasse ist größer, stärker und bringt eine ganz neue Spielmechanik mit. Welche Schiffe nach dem Shuttle kommen, findest du selbst heraus.</p>
+  <p class="vorspann" lang="en">Every new ship class is bigger, stronger and brings a brand new game mechanic. Which ships come after the shuttle is for you to find out.</p>
+  <ul class="werft">
+    <li class="platte"><img src="bilder/00-drohne.webp" width="720" height="405" alt="Drohne / Drone" loading="lazy"><p class="titel"><span class="nr">01</span><span lang="de">Drohne</span><span lang="en">Drone</span></p></li>
+    <li class="platte"><img src="bilder/01-shuttle.webp" width="720" height="405" alt="Shuttle / Shuttle" loading="lazy"><p class="titel"><span class="nr">02</span>Shuttle</p></li>
+        <li class="platte zu" aria-label="Gesperrt / Locked"><div class="fach" aria-hidden="true">?</div><p class="titel"><span class="nr">03</span><span lang="de">Gesperrt</span><span lang="en">Locked</span></p></li>
+    <li class="platte zu" aria-label="Gesperrt / Locked"><div class="fach" aria-hidden="true">?</div><p class="titel"><span class="nr">04</span><span lang="de">Gesperrt</span><span lang="en">Locked</span></p></li>
+    <li class="platte zu" aria-label="Gesperrt / Locked"><div class="fach" aria-hidden="true">?</div><p class="titel"><span class="nr">05</span><span lang="de">Gesperrt</span><span lang="en">Locked</span></p></li>
+    <li class="platte zu" aria-label="Gesperrt / Locked"><div class="fach" aria-hidden="true">?</div><p class="titel"><span class="nr">06</span><span lang="de">Gesperrt</span><span lang="en">Locked</span></p></li>
+    <li class="platte zu" aria-label="Gesperrt / Locked"><div class="fach" aria-hidden="true">?</div><p class="titel"><span class="nr">07</span><span lang="de">Gesperrt</span><span lang="en">Locked</span></p></li>
+    <li class="platte zu" aria-label="Gesperrt / Locked"><div class="fach" aria-hidden="true">?</div><p class="titel"><span class="nr">08</span><span lang="de">Gesperrt</span><span lang="en">Locked</span></p></li>
+    <li class="platte zu" aria-label="Gesperrt / Locked"><div class="fach" aria-hidden="true">?</div><p class="titel"><span class="nr">09</span><span lang="de">Gesperrt</span><span lang="en">Locked</span></p></li>
+    <li class="platte zu" aria-label="Gesperrt / Locked"><div class="fach" aria-hidden="true">?</div><p class="titel"><span class="nr">10</span><span lang="de">Gesperrt</span><span lang="en">Locked</span></p></li>
+    <li class="platte zu" aria-label="Gesperrt / Locked"><div class="fach" aria-hidden="true">?</div><p class="titel"><span class="nr">11</span><span lang="de">Gesperrt</span><span lang="en">Locked</span></p></li>
+    <li class="platte zu" aria-label="Gesperrt / Locked"><div class="fach" aria-hidden="true">?</div><p class="titel"><span class="nr">12</span><span lang="de">Gesperrt</span><span lang="en">Locked</span></p></li>
+  </ul>
+</section>
+
+<!-- ---------- Fair ---------- -->
+<section class="abschnitt">
+  <h2 lang="de">Fair gebaut</h2>
+  <h2 lang="en">Built fair</h2>
+  <div class="platte">
+    <dl class="felder">
+      <div><dt lang="de">Werbung</dt><dt lang="en">Ads</dt><dd lang="de">Keine</dd><dd lang="en">None</dd></div>
+      <div><dt lang="de">Tracking</dt><dt lang="en">Tracking</dt><dd lang="de">Keins</dd><dd lang="en">None</dd></div>
+      <div><dt lang="de">Konto nötig</dt><dt lang="en">Account needed</dt><dd lang="de">Nein</dd><dd lang="en">No</dd></div>
+      <div><dt lang="de">Ohne Geld erreichbar</dt><dt lang="en">Free to reach</dt><dd lang="de">Alles</dd><dd lang="en">Everything</dd></div>
+    </dl>
+  </div>
+</section>
+
+<!-- ---------- Download ---------- -->
+<section class="abschnitt download dunkel" id="download">
+  <img class="schiff" src="bilder/shuttle.webp" width="1669" height="588" alt="Das Shuttle, die zweite Schiffsklasse" lang="de" loading="lazy">
+  <img class="schiff" src="bilder/shuttle.webp" width="1669" height="588" alt="The Shuttle, the second ship class" lang="en" loading="lazy">
+  <h2 lang="de">Hol dir das Spiel</h2>
+  <h2 lang="en">Get the game</h2>
+  <p class="vorspann" lang="de">Escape the Stars erscheint kostenlos für Android im Google Play Store.</p>
+  <p class="vorspann" lang="en">Escape the Stars is coming to Android for free on the Google Play Store.</p>
+  <div class="platte">
+    <div class="knoepfe">
+      <span class="btn bald" lang="de" aria-disabled="true">Bald bei Google Play</span>
+      <span class="btn bald" lang="en" aria-disabled="true">Coming to Google Play</span>
+    </div>
+    <dl class="felder" style="width:100%">
+      <div><dt lang="de">Gerät</dt><dt lang="en">Device</dt><dd>Android 7+</dd></div>
+      <div><dt lang="de">Preis</dt><dt lang="en">Price</dt><dd lang="de">Kostenlos</dd><dd lang="en">Free</dd></div>
+      <div><dt lang="de">Sprachen</dt><dt lang="en">Languages</dt><dd>DE · EN</dd></div>
+    </dl>
+    <p class="sub" lang="de">Der Link zum Play Store kommt hierher, sobald das Spiel veröffentlicht ist. Auf Discord erfährst du es als Erstes.</p>
+    <p class="sub" lang="en">The Play Store link will appear here as soon as the game is out. Join the Discord to hear about it first.</p>
+    <div class="knoepfe">
+      <a class="btn alien" href="https://discord.gg/UJYEcutspw" lang="de">Discord beitreten</a>
+      <a class="btn alien" href="https://discord.gg/UJYEcutspw" lang="en">Join the Discord</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="fuss">
+  <span>© 2026 Tobias Schönbeck</span>
+  <a href="mailto:escapethestars.support@gmail.com">escapethestars.support@gmail.com</a>
+  <span class="rechts"><a href="impressum.html" lang="de">Impressum</a><a href="impressum.html" lang="en">Legal notice</a> · <a href="datenschutz.html" lang="de">Datenschutz</a><a href="datenschutz.html" lang="en">Privacy Policy</a></span>
+</footer>
+</body>
+</html>

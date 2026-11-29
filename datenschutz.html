@@ -11,24 +11,23 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Datenschutzerklärung · Escape the Stars IDLE</title>
-<style>
-  :root { color-scheme: dark; --bg: #0b0a09; --fg: #e9e2d6; --dim: #a39a8c; --akzent: #f2a93b; --linie: #3a342d; }
-  body { margin: 0; background: var(--bg); color: var(--fg); font: 17px/1.6 "Segoe UI", system-ui, sans-serif; }
-  main { max-width: 760px; margin: 0 auto; padding: 32px 20px 64px; }
-  h1 { color: var(--akzent); font-size: 2rem; line-height: 1.15; margin: 0 0 4px; }
-  h2 { color: var(--akzent); font-size: 1.2rem; margin: 2rem 0 .4rem; }
-  h3 { font-size: 1rem; margin: 1.2rem 0 .3rem; }
-  p, li { max-width: 68ch; }
-  a { color: var(--akzent); }
-  .stand { color: var(--dim); margin: 0 0 1.5rem; }
-  .sprachen { display: flex; gap: 12px; margin: 0 0 24px; }
-  .sprachen a { color: var(--dim); }
-  section + section { border-top: 1px solid var(--linie); margin-top: 48px; padding-top: 32px; }
-</style>
+<meta name="titel-de" content="Datenschutzerklärung · Escape the Stars IDLE">
+<meta name="titel-en" content="Privacy Policy · Escape the Stars IDLE">
+<meta name="theme-color" content="#0b0a09">
+<link rel="icon" href="icon.png">
+<link rel="stylesheet" href="stil.css">
+<script src="sprache.js"></script>
 </head>
 <body>
-<main>
-<nav class="sprachen"><a href="#de">Deutsch</a><a href="#en">English</a></nav>
+<div class="all" aria-hidden="true"></div>
+<header class="leiste">
+  <a class="marke" href="index.html"><img src="icon.png" alt="" width="34" height="34">Escape the Stars</a>
+  <div class="sprachwahl" role="group" aria-label="Sprache / Language">
+    <button type="button" data-wahl="de" aria-pressed="true">DE</button>
+    <button type="button" data-wahl="en" aria-pressed="false">EN</button>
+  </div>
+</header>
+<main class="text"><div class="platte">
 
 <section lang="de" id="de">
 <h1>Datenschutzerklärung</h1>
@@ -173,6 +172,11 @@
 <h2>12. Changes</h2>
 <p>When the game changes, for example through new features, I will update this policy. The current version, available in the game and at the same web address, applies. The date at the top shows when it was last updated.</p>
 </section>
-</main>
+</div></main>
+<footer class="fuss">
+  <span>© 2026 Tobias Schönbeck</span>
+  <a href="index.html">Escape the Stars IDLE</a>
+  <span><a href="impressum.html" lang="de">Impressum</a><a href="impressum.html" lang="en">Legal notice</a></span>
+</footer>
 </body>
 </html>
