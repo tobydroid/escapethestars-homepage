@@ -1,13 +1,15 @@
 <!doctype html>
 <!--
-  Startseite von Escape the Stars IDLE: stellt das Spiel vor, zeigt Screenshots und sagt, wo es das Spiel gibt.
-  Deutsch und Englisch (Umschalter oben rechts, sprache.js). Stil wie im Spiel (stil.css).
+  Startseite von Escape the Stars IDLE: stellt das Spiel vor, zeigt Screenshots und die großen Systeme und sagt, wo es das Spiel gibt.
+  Konzept: plaene/25-homepage-neu.md (07.12.2026). Deutsch und Englisch (Umschalter oben rechts, sprache.js). Stil wie im Spiel (stil.css).
   Impressum und Datenschutz sind nur klein in der Fußzeile verlinkt (impressum.html, datenschutz.html).
   Google verlangt für das Organisationskonto der Play Console eine Webseite; diese Seite ist sie.
   Name, E-Mail und Discord-Link müssen zu src/links.ts passen, das prüft tests/website.test.ts.
   Sobald das Spiel im Play Store ist: die „Bald bei Google Play“-Knöpfe durch das offizielle Google-Play-Badge
   mit Link auf die Store-Seite ersetzen (Badge-Richtlinien von Google beachten) und den Hinweis darunter streichen.
-  Screenshots: screenshots/<de|en>-<menü>.webp, Handyformat 412 × 892, aus dem Spiel nach etwa 2,5 Tagen Spielzeit (Shuttle, 3 Sprünge; Stand aus sim/run.ts), damit nichts gespoilert wird. Nur Drohne und Shuttle offen zeigen.
+  Screenshots: screenshots/<de|en>-<szene>.webp, 824 × 1784 (Handy 412 × 892 bei doppelter Dichte), aus einem späten Spielstand
+  (Mega-Schlachtschiff, Aufnahme siehe plaene/25 §4). Geheim bleiben die Schiffsklassen ab 5, Lösungen und der Schluss.
+  Szenenbilder (bilder/verfolger, weltenbaum, bastion, genesis): Z-Image-Turbo, Prompts in plaene/25 §5.
 -->
 <html lang="de" class="wahl">
 <head>
@@ -16,7 +18,7 @@
 <title>Escape the Stars IDLE · Aus Schrott zum Schlachtschiff</title>
 <meta name="titel-de" content="Escape the Stars IDLE · Aus Schrott zum Schlachtschiff">
 <meta name="titel-en" content="Escape the Stars IDLE · From scrap to battleship">
-<meta name="description" content="Von Aliens entführt, in einer Schrottdrohne entkommen: Baue in Escape the Stars IDLE aus Schrott ein Schlachtschiff. Idle-Spiel für Android, nur freiwillige Werbung.">
+<meta name="description" content="Von Aliens entführt, in einer Schrottdrohne entkommen: Baue in Escape the Stars IDLE aus Schrott ein Schlachtschiff voller Räume, Systeme und Geheimnisse und finde zurück zur Erde. Idle-Spiel für Android, nur freiwillige Werbung.">
 <meta name="theme-color" content="#0b0a09">
 <meta property="og:title" content="Escape the Stars IDLE">
 <meta property="og:description" content="Abducted by aliens, escaped in a scrap drone. Build a battleship from scrap. Idle game for Android, optional ads only. / Von Aliens entführt: Baue aus Schrott ein Schlachtschiff.">
@@ -35,8 +37,8 @@
 
 <header class="leiste">
   <a class="marke" href="index.html"><img src="icon.png" alt="" width="34" height="34">Escape the Stars</a>
-  <nav lang="de" aria-label="Seitenbereiche"><a href="#spiel">Das Spiel</a><a href="#bilder">Screenshots</a><a href="#download">Download</a></nav>
-  <nav lang="en" aria-label="Sections"><a href="#spiel">The game</a><a href="#bilder">Screenshots</a><a href="#download">Download</a></nav>
+  <nav lang="de" aria-label="Seitenbereiche"><a href="#spiel">Das Spiel</a><a href="#bilder">Bilder</a><a href="#systeme">Systeme</a><a href="#fragen">Fragen</a><a href="#download">Download</a></nav>
+  <nav lang="en" aria-label="Sections"><a href="#spiel">The game</a><a href="#bilder">Screenshots</a><a href="#systeme">Systems</a><a href="#fragen">FAQ</a><a href="#download">Download</a></nav>
   <div class="sprachwahl" role="group" aria-label="Sprache / Language">
     <button type="button" data-wahl="de" aria-pressed="true">DE</button>
     <button type="button" data-wahl="en" aria-pressed="false">EN</button>
@@ -51,8 +53,8 @@
   <div class="hero-text">
     <span class="chip">Idle · Android</span>
     <h1>Escape<span>the Stars</span></h1>
-    <p class="kurz" lang="de">Von Aliens entführt. In einer Schrottdrohne entkommen. Jetzt baust du dir daraus ein Schlachtschiff.</p>
-    <p class="kurz" lang="en">Abducted by aliens. Escaped in a scrap drone. Now you turn it into a battleship.</p>
+    <p class="kurz" lang="de">Von Aliens entführt. In einer Schrottdrohne entkommen. Jetzt baust du dir daraus ein Schlachtschiff und fliegst heim.</p>
+    <p class="kurz" lang="en">Abducted by aliens. Escaped in a scrap drone. Now you turn it into a battleship and fly home.</p>
     <div class="knoepfe">
       <a class="btn" href="#download" lang="de">Herunterladen</a>
       <a class="btn" href="#download" lang="en">Download</a>
@@ -63,83 +65,179 @@
   </div>
 </section>
 
+<!-- ---------- Zahlen ---------- -->
+<section class="zahlen" aria-label="Das Spiel in Zahlen / The game in numbers">
+  <ul>
+    <li><b>12</b><span lang="de">Schiffsklassen</span><span lang="en">ship classes</span></li>
+    <li><b>22</b><span lang="de">Räume an Bord</span><span lang="en">rooms on board</span></li>
+    <li><b>250</b><span lang="de">Fähigkeiten im Weltenbaum</span><span lang="en">World Tree skills</span></li>
+    <li><b>1.500+</b><span lang="de">Bilder im Spiel</span><span lang="en">in-game images</span></li>
+    <li><b>12+</b><span lang="de">Monate Spielzeit, angelegt auf lange Reise</span><span lang="en">months of play, built for a long journey</span></li>
+  </ul>
+</section>
 
 <!-- ---------- Das Spiel ---------- -->
 <section class="abschnitt dunkel" id="spiel">
   <h2 lang="de">Das Spiel</h2>
   <h2 lang="en">The game</h2>
-  <div class="platte logbuch" lang="de" style="margin:0 0 28px">
+  <div class="platte logbuch" lang="de">
     <p class="stempel">Logbuch · Eintrag 001</p>
     <p class="titel">Die Flucht beginnt mit einem Schraubenschlüssel</p>
     <p>Eben noch auf der Erde, jetzt in einer Zelle an Bord eines Alien-Schiffs. Du brichst aus, schlägst dich zum Hangar durch und springst in das Erstbeste, das fliegt: eine klapprige Wartungsdrohne, mehr Rost als Blech.</p>
     <p>Draußen treibt Schrott, so weit das Auge reicht. Für dich ist das kein Müll. Es ist Rumpf, Antrieb, Waffen und Schilde. Sammle ihn, baue an, und mach aus deiner Drohne Stück für Stück ein Schiff, vor dem die Sterne zittern.</p>
   </div>
-  <div class="platte logbuch" lang="en" style="margin:0 0 28px">
+  <div class="platte logbuch" lang="en">
     <p class="stempel">Logbook · Entry 001</p>
     <p class="titel">The escape starts with a wrench</p>
     <p>One moment you were on Earth, the next you wake up in a cell aboard an alien ship. You break out, fight your way to the hangar and jump into the first thing that flies: a rattling maintenance drone, more rust than metal.</p>
     <p>Outside, scrap drifts as far as the eye can see. To you it isn't junk. It is hull, engines, weapons and shields. Collect it, build on, and turn your drone piece by piece into a ship that makes the stars tremble.</p>
   </div>
-  <p class="vorspann" lang="de">Escape the Stars ist ein Idle-Spiel für kurze Runden: ein paar Minuten am Tag, einhändig, auch nebenbei. Dein Schiff arbeitet weiter, während das Spiel geschlossen ist.</p>
-  <p class="vorspann" lang="en">Escape the Stars is an idle game for short sessions: a few minutes a day, one-handed, on the side. Your ship keeps working while the game is closed.</p>
-  <div class="raster">
-    <div class="platte"><img src="bilder/symbol-piraten.webp" alt="" width="56" height="56" loading="lazy">
-      <p class="titel" lang="de">Missionen</p><p class="titel" lang="en">Missions</p>
-      <p class="sub" lang="de">Schick dein Schiff zu Trümmerfeldern, Eismonden und Gefangenentransporten. Je stärker es ist, desto größer die Beute.</p>
-      <p class="sub" lang="en">Send your ship to debris fields, ice moons and prisoner transports. The stronger it is, the bigger the loot.</p></div>
-    <div class="platte"><img src="bilder/symbol-teile.webp" alt="" width="56" height="56" loading="lazy">
-      <p class="titel" lang="de">Werkstatt</p><p class="titel" lang="en">Workshop</p>
-      <p class="sub" lang="de">Aus Rohstoffen werden Bauteile. Aus Bauteilen werden Rumpf, Antrieb, Waffen, Schilde und Brücke.</p>
-      <p class="sub" lang="en">Raw materials become parts. Parts become hull, engines, weapons, shields and bridge.</p></div>
-    <div class="platte"><img src="bilder/symbol-akku.webp" alt="" width="56" height="56" loading="lazy">
-      <p class="titel" lang="de">Hypersprung</p><p class="titel" lang="en">Hyperjump</p>
-      <p class="sub" lang="de">Lade den Sprungakku und spring in eine neue Galaxie. Wer länger wartet, nimmt mehr Dunkle Materie mit.</p>
-      <p class="sub" lang="en">Charge the jump battery and leap into a new galaxy. Wait longer and you bring more Dark Matter along.</p></div>
-    <div class="platte"><img src="bilder/symbol-materie.webp" alt="" width="56" height="56" loading="lazy">
-      <p class="titel" lang="de">Dunkle Materie</p><p class="titel" lang="en">Dark Matter</p>
-      <p class="sub" lang="de">Sie bleibt nach jedem Sprung und schaltet dauerhafte Fähigkeiten frei. So kommst du jedes Mal weiter.</p>
-      <p class="sub" lang="en">It stays after every jump and unlocks permanent abilities, so you get further every time.</p></div>
-    <div class="platte"><img src="bilder/symbol-uhr.webp" alt="" width="56" height="56" loading="lazy">
-      <p class="titel" lang="de">Jeden Tag Fortschritt</p><p class="titel" lang="en">Progress every day</p>
-      <p class="sub" lang="de">Jeden Tag gibt es etwas Neues zu kaufen. Kein tagelanges Warten auf ein einziges Upgrade.</p>
-      <p class="sub" lang="en">There is something new to buy every day. No waiting for days on a single upgrade.</p></div>
-  </div>
+
+  <ol class="weg">
+    <li class="platte"><span class="nr">01</span>
+      <p class="titel" lang="de">Fliehen</p><p class="titel" lang="en">Escape</p>
+      <p class="sub" lang="de">Schick dein Schiff auf Missionen zu Trümmerfeldern, Eismonden und Alien-Konvois. Es bringt Schrott und Rohstoffe heim, auch während du schläfst.</p>
+      <p class="sub" lang="en">Send your ship on missions to debris fields, ice moons and alien convoys. It brings home scrap and materials, even while you sleep.</p></li>
+    <li class="platte"><span class="nr">02</span>
+      <p class="titel" lang="de">Bauen</p><p class="titel" lang="en">Build</p>
+      <p class="sub" lang="de">Aus Schrott werden Bauteile, aus Bauteilen Rumpf, Antrieb, Waffen und Schilde. Jede neue Schiffsklasse ist größer und bringt neue Räume mit.</p>
+      <p class="sub" lang="en">Scrap becomes parts, parts become hull, engines, weapons and shields. Every new ship class is bigger and brings new rooms on board.</p></li>
+    <li class="platte"><span class="nr">03</span>
+      <p class="titel" lang="de">Heimkehren</p><p class="titel" lang="en">Return</p>
+      <p class="sub" lang="de">Mit jedem Hypersprung kommst du der Erde näher. Was du lernst, nimmst du mit. Der Weg ist weit: 106.400 Lichtjahre.</p>
+      <p class="sub" lang="en">Every hyperjump brings you closer to Earth. What you learn, you keep. It is a long way: 106,400 light years.</p></li>
+  </ol>
 </section>
 
 <!-- ---------- Screenshots ---------- -->
-<section class="abschnitt" id="bilder">
-  <h2>Screenshots</h2>
-  <p class="vorspann" lang="de">So sieht es an Bord aus. Alle Bilder stammen direkt aus dem Spiel.</p>
-  <p class="vorspann" lang="en">This is what life on board looks like. Every image is taken straight from the game.</p>
+<section class="abschnitt dunkel" id="bilder">
+  <h2 lang="de">So sieht es an Bord aus</h2>
+  <h2 lang="en">Life on board</h2>
+  <p class="vorspann" lang="de">Acht Szenen aus einem weit ausgebauten Schiff. Alle Bilder stammen direkt aus dem Spiel. Tippe ein Bild an, um es groß zu sehen.</p>
+  <p class="vorspann" lang="en">Eight scenes from a far-grown ship. Every image is taken straight from the game. Tap an image to see it large.</p>
   <div class="galerie" lang="de">
-    <figure><div class="telefon"><img src="screenshots/de-missionen.webp" width="412" height="892" alt="Screenshot: Missionen" loading="lazy"></div><figcaption><b>Missionen</b><span>Schick dein Schiff los und sammle Schrott und Rohstoffe.</span></figcaption></figure>
-    <figure><div class="telefon"><img src="screenshots/de-schiff.webp" width="412" height="892" alt="Screenshot: Schiff" loading="lazy"></div><figcaption><b>Schiff</b><span>Rüste Rumpf, Antrieb, Waffen und Schilde auf.</span></figcaption></figure>
-    <figure><div class="telefon"><img src="screenshots/de-werkstatt.webp" width="412" height="892" alt="Screenshot: Werkstatt" loading="lazy"></div><figcaption><b>Werkstatt</b><span>Baue aus Rohstoffen die Teile für dein Schiff.</span></figcaption></figure>
-    <figure><div class="telefon"><img src="screenshots/de-decks.webp" width="412" height="892" alt="Screenshot: Decks" loading="lazy"></div><figcaption><b>Decks</b><span>Dein Schiff im Schnitt. Mit jeder Klasse kommen neue Räume dazu.</span></figcaption></figure>
-    <figure><div class="telefon"><img src="screenshots/de-sprung.webp" width="412" height="892" alt="Screenshot: Hypersprung" loading="lazy"></div><figcaption><b>Hypersprung</b><span>Lade den Akku und spring in die nächste Galaxie.</span></figcaption></figure>
+    <figure><button class="telefon" type="button" aria-label="Missionen groß ansehen"><img src="screenshots/de-missionen.webp" width="824" height="1784" alt="Screenshot: Missionen mit dem Mega-Schlachtschiff, die Erde im Fenster" loading="lazy"></button><figcaption><b>Missionen</b><span>Dein Schiff fliegt los und bringt Schrott und Rohstoffe heim.</span></figcaption></figure>
+    <figure><button class="telefon" type="button" aria-label="Deckplan groß ansehen"><img src="screenshots/de-deckplan.webp" width="824" height="1784" alt="Screenshot: Deckplan, das Schiff im Schnitt mit allen Räumen" loading="lazy"></button><figcaption><b>Deckplan</b><span>Jeder Raum an Bord ist ein eigenes Spiel.</span></figcaption></figure>
+    <figure><button class="telefon" type="button" aria-label="Modulraum groß ansehen"><img src="screenshots/de-modulraum.webp" width="824" height="1784" alt="Screenshot: Modulraum mit dem Sternennetz-Ring" loading="lazy"></button><figcaption><b>Modulraum</b><span>Setz Module in den Ring und verdrahte dein Schiff.</span></figcaption></figure>
+    <figure><button class="telefon" type="button" aria-label="Bastion groß ansehen"><img src="screenshots/de-bastion.webp" width="824" height="1784" alt="Screenshot: Die Bastion im Gefecht gegen Welle 418" loading="lazy"></button><figcaption><b>Bastion</b><span>Deine Türme halten Welle um Welle stand.</span></figcaption></figure>
+    <figure><button class="telefon" type="button" aria-label="Bordnetz groß ansehen"><img src="screenshots/de-bordnetz.webp" width="824" height="1784" alt="Screenshot: Das Bordnetz des ganzen Schiffs" loading="lazy"></button><figcaption><b>Bordnetz</b><span>Setz Relais und verbinde die Stärken deiner Türme.</span></figcaption></figure>
+    <figure><button class="telefon" type="button" aria-label="Weltenbaum groß ansehen"><img src="screenshots/de-weltenbaum.webp" width="824" height="1784" alt="Screenshot: Der Weltenbaum mit seinen leuchtenden Ästen" loading="lazy"></button><figcaption><b>Weltenbaum</b><span>250 Fähigkeiten, die jeden Sprung überdauern.</span></figcaption></figure>
+    <figure><button class="telefon" type="button" aria-label="Verfolger groß ansehen"><img src="screenshots/de-verfolger.webp" width="824" height="1784" alt="Screenshot: Die Jagd, ein Rudelführer der Verfolger" loading="lazy"></button><figcaption><b>Verfolger</b><span>Die Meute bleibt dir auf den Fersen. Dreh den Spieß um.</span></figcaption></figure>
+    <figure><button class="telefon" type="button" aria-label="Genesis groß ansehen"><img src="screenshots/de-genesis.webp" width="824" height="1784" alt="Screenshot: Genesis, eine selbst erschaffene Vulkanwelt" loading="lazy"></button><figcaption><b>Genesis</b><span>Erschaffe Welten für Völker ohne Heimat.</span></figcaption></figure>
   </div>
   <div class="galerie" lang="en">
-    <figure><div class="telefon"><img src="screenshots/en-missionen.webp" width="412" height="892" alt="Screenshot: Missions" loading="lazy"></div><figcaption><b>Missions</b><span>Send your ship out and collect scrap and resources.</span></figcaption></figure>
-    <figure><div class="telefon"><img src="screenshots/en-schiff.webp" width="412" height="892" alt="Screenshot: Ship" loading="lazy"></div><figcaption><b>Ship</b><span>Upgrade hull, engines, weapons and shields.</span></figcaption></figure>
-    <figure><div class="telefon"><img src="screenshots/en-werkstatt.webp" width="412" height="892" alt="Screenshot: Workshop" loading="lazy"></div><figcaption><b>Workshop</b><span>Turn raw materials into parts for your ship.</span></figcaption></figure>
-    <figure><div class="telefon"><img src="screenshots/en-decks.webp" width="412" height="892" alt="Screenshot: Decks" loading="lazy"></div><figcaption><b>Decks</b><span>Your ship in cross-section. Every class adds new rooms.</span></figcaption></figure>
-    <figure><div class="telefon"><img src="screenshots/en-sprung.webp" width="412" height="892" alt="Screenshot: Hyperjump" loading="lazy"></div><figcaption><b>Hyperjump</b><span>Charge the battery and leap to the next galaxy.</span></figcaption></figure>
+    <figure><button class="telefon" type="button" aria-label="View Missions large"><img src="screenshots/en-missionen.webp" width="824" height="1784" alt="Screenshot: Missions with the mega battleship, Earth in the window" loading="lazy"></button><figcaption><b>Missions</b><span>Your ship heads out and brings home scrap and materials.</span></figcaption></figure>
+    <figure><button class="telefon" type="button" aria-label="View Deck plan large"><img src="screenshots/en-deckplan.webp" width="824" height="1784" alt="Screenshot: Deck plan, the ship in cross-section with all rooms" loading="lazy"></button><figcaption><b>Deck plan</b><span>Every room on board is a game of its own.</span></figcaption></figure>
+    <figure><button class="telefon" type="button" aria-label="View Module room large"><img src="screenshots/en-modulraum.webp" width="824" height="1784" alt="Screenshot: Module room with the star grid ring" loading="lazy"></button><figcaption><b>Module room</b><span>Slot modules into the ring and wire up your ship.</span></figcaption></figure>
+    <figure><button class="telefon" type="button" aria-label="View Bastion large"><img src="screenshots/en-bastion.webp" width="824" height="1784" alt="Screenshot: The Bastion fighting wave 418" loading="lazy"></button><figcaption><b>Bastion</b><span>Your turrets hold the line, wave after wave.</span></figcaption></figure>
+    <figure><button class="telefon" type="button" aria-label="View Power grid large"><img src="screenshots/en-bordnetz.webp" width="824" height="1784" alt="Screenshot: The power grid of the whole ship" loading="lazy"></button><figcaption><b>Power grid</b><span>Place relays and link the strengths of your turrets.</span></figcaption></figure>
+    <figure><button class="telefon" type="button" aria-label="View World Tree large"><img src="screenshots/en-weltenbaum.webp" width="824" height="1784" alt="Screenshot: The World Tree with its glowing branches" loading="lazy"></button><figcaption><b>World Tree</b><span>250 skills that outlast every jump.</span></figcaption></figure>
+    <figure><button class="telefon" type="button" aria-label="View Pursuers large"><img src="screenshots/en-verfolger.webp" width="824" height="1784" alt="Screenshot: The hunt, a pack leader of the pursuers" loading="lazy"></button><figcaption><b>Pursuers</b><span>The pack stays on your tail. Turn the tables.</span></figcaption></figure>
+    <figure><button class="telefon" type="button" aria-label="View Genesis large"><img src="screenshots/en-genesis.webp" width="824" height="1784" alt="Screenshot: Genesis, a volcanic world you created" loading="lazy"></button><figcaption><b>Genesis</b><span>Create worlds for peoples without a home.</span></figcaption></figure>
   </div>
+  <div class="punkte" aria-hidden="true"></div>
   <p class="wisch" lang="de">← Wischen für mehr →</p>
   <p class="wisch" lang="en">← Swipe for more →</p>
 </section>
 
+<!-- ---------- Systeme ---------- -->
+<section class="abschnitt dunkel" id="systeme">
+  <h2 lang="de">Ein Schiff voller Geheimnisse</h2>
+  <h2 lang="en">A ship full of secrets</h2>
+  <p class="vorspann" lang="de">Am Anfang hast du nur eine Drohne. Mit jeder Schiffsklasse öffnen sich neue Räume, und jeder Raum ist ein eigenes Spiel. Sechs davon zeigen wir dir hier. Den Rest findest du selbst.</p>
+  <p class="vorspann" lang="en">You start with nothing but a drone. Every ship class opens new rooms, and every room is a game of its own. Here are six of them. The rest is yours to find.</p>
+
+  <article class="system">
+    <div class="system-bild rund"><img src="bilder/de-ring.webp" lang="de" width="1000" height="1107" alt="Der Sternennetz-Ring im Modulraum mit eingesetzten Modulen" loading="lazy"><img src="bilder/en-ring.webp" lang="en" width="1000" height="1107" alt="The star grid ring in the module room with modules slotted in" loading="lazy"></div>
+    <div class="platte system-text">
+      <p class="stempel" lang="de">Raum · Modulraum</p><p class="stempel" lang="en">Room · Module room</p>
+      <h3 lang="de">Der Ring</h3><h3 lang="en">The ring</h3>
+      <p lang="de">Deine Bergungsstaffeln holen fremde Technik aus Wracks. Im Modulraum setzt du sie in einen großen Ring: Kerne, Leitungen, Steuermodule. Jeder Platz wirkt auf einen anderen Teil deines Schiffs.</p>
+      <p lang="en">Your salvage squadrons pull alien tech from wrecks. In the module room you slot it into a great ring: cores, conduits, control modules. Every slot powers a different part of your ship.</p>
+      <ul class="merkmale" lang="de"><li>Bergen, zerlegen, einsetzen</li><li>Seltene Funde mit eigenen Kräften</li><li>Automatiken für jeden Raum</li></ul>
+      <ul class="merkmale" lang="en"><li>Salvage, dismantle, slot in</li><li>Rare finds with powers of their own</li><li>Automations for every room</li></ul>
+    </div>
+  </article>
+
+  <article class="system breit">
+    <div class="system-bild"><img src="bilder/bastion.webp" width="2048" height="1161" alt="Geschütztürme auf dem Rumpf eines riesigen Raumschiffs feuern auf einen Schwarm Alien-Drohnen / Gun turrets on the hull of a huge spaceship firing at a swarm of alien drones" loading="lazy"></div>
+    <div class="platte system-text">
+      <p class="stempel" lang="de">Raum · Verteidigungsprotokoll</p><p class="stempel" lang="en">Room · Defense Protocol</p>
+      <h3 lang="de">Die Bastion</h3><h3 lang="en">The Bastion</h3>
+      <p lang="de">Wellen von Skarn stürzen sich auf deinen Rumpf. Du stellst Türme auf, rüstest den Rumpf und entscheidest, wann du vorstößt. Ab Welle 10 kämpft die Bastion allein weiter und sammelt Beute, während du etwas anderes tust.</p>
+      <p lang="en">Waves of Skarn throw themselves at your hull. You set up turrets, armor the hull and decide when to push forward. From wave 10 on, the Bastion fights on its own and gathers loot while you do something else.</p>
+      <ul class="merkmale" lang="de"><li>Zehn Turmplätze, fünf Turmarten</li><li>Hunderte Wellen und Kapitel</li><li>Bestenliste „Frontlinie“</li></ul>
+      <ul class="merkmale" lang="en"><li>Ten turret slots, five turret types</li><li>Hundreds of waves and chapters</li><li>“Front line” leaderboard</li></ul>
+    </div>
+  </article>
+
+  <article class="system">
+    <div class="system-bild hoch"><img src="bilder/de-bordnetz.webp" lang="de" width="720" height="1190" alt="Das Bordnetz: leuchtende Relais in sechs Farben über dem Bauplan des Schiffs" loading="lazy"><img src="bilder/en-bordnetz.webp" lang="en" width="720" height="1190" alt="The power grid: glowing relays in six colors over the ship's blueprint" loading="lazy"></div>
+    <div class="platte system-text">
+      <p class="stempel" lang="de">Bastion · Bordnetz</p><p class="stempel" lang="en">Bastion · Power grid</p>
+      <h3 lang="de">Das Bordnetz</h3><h3 lang="en">The power grid</h3>
+      <p lang="de">Unter der Panzerung liegt ein Netz aus Relais. Feuerleitung, Schildgitter, Zielerfassung, Bollwerk, Störkrieg und Bergung: Jeder Strang stärkt etwas anderes. Wie du die Punkte verteilst, macht deine Bastion einzigartig.</p>
+      <p lang="en">Beneath the armor lies a web of relays. Fire control, shield grid, targeting, bulwark, jamming and salvage: each strand strengthens something else. How you spend your points makes your Bastion one of a kind.</p>
+      <ul class="merkmale" lang="de"><li>Sechs Stränge, Schotten zwischen den Ringen</li><li>Umbau jederzeit möglich</li></ul>
+      <ul class="merkmale" lang="en"><li>Six strands, bulkheads between the rings</li><li>Rebuild any time</li></ul>
+    </div>
+  </article>
+
+  <article class="system breit">
+    <div class="system-bild"><img src="bilder/weltenbaum.webp" width="2048" height="1161" alt="Ein gewaltiger leuchtender Baum schwebt im All, seine Äste glühen in vielen Farben / A colossal glowing tree floats in space, its branches shining in many colors" loading="lazy"></div>
+    <div class="platte system-text">
+      <p class="stempel" lang="de">Sprung · Dunkle Materie</p><p class="stempel" lang="en">Jump · Dark Matter</p>
+      <h3 lang="de">Der Weltenbaum</h3><h3 lang="en">The World Tree</h3>
+      <p lang="de">Lade den Sprungakku und spring in eine neue Galaxie. Was du dabei an Dunkler Materie mitnimmst, lässt den Weltenbaum wachsen. Seine Fähigkeiten bleiben für immer. So kommst du mit jedem Sprung weiter als zuvor.</p>
+      <p lang="en">Charge the jump battery and leap into a new galaxy. The Dark Matter you bring along makes the World Tree grow. Its skills stay forever, so every jump takes you further than the last.</p>
+      <ul class="merkmale" lang="de"><li>250 Fähigkeiten in zwölf Ästen und Wurzeln</li><li>Lernautomat für entspanntes Spielen</li></ul>
+      <ul class="merkmale" lang="en"><li>250 skills across twelve branches and roots</li><li>Auto-learner for relaxed play</li></ul>
+    </div>
+  </article>
+
+  <article class="system breit">
+    <div class="system-bild"><img src="bilder/verfolger.webp" width="2048" height="1161" alt="Ein Rudel dunkler Alien-Jäger mit grün leuchtenden Augen jagt einem fernen Schiff hinterher / A pack of dark alien hunters with glowing green eyes chases a distant ship" loading="lazy"></div>
+    <div class="platte system-text gruen">
+      <p class="stempel" lang="de">Heckschirm · Die Jagd</p><p class="stempel" lang="en">Rear screen · The hunt</p>
+      <h3 lang="de">Die Verfolger</h3><h3 lang="en">The pursuers</h3>
+      <p lang="de">Die Aliens wollen dich zurück. Eine Meute von Häschern hängt an deinem Heck und kommt näher. Weich aus, stell ihnen Fallen, greif an. Besiegte Rudelführer hinterlassen Beutetechnik, die du in deine Räume einbaust.</p>
+      <p lang="en">The aliens want you back. A pack of hunters clings to your tail and closes in. Evade, set traps, strike back. Defeated pack leaders leave salvaged tech behind that you build into your rooms.</p>
+      <ul class="merkmale" lang="de"><li>Rudelführer mit eigenen Schwächen</li><li>Heckwerk, Beutetechnik und Lehre</li></ul>
+      <ul class="merkmale" lang="en"><li>Pack leaders with their own weaknesses</li><li>Rear works, salvaged tech and lore</li></ul>
+    </div>
+  </article>
+
+  <article class="system breit">
+    <div class="system-bild"><img src="bilder/genesis.webp" width="2048" height="1161" alt="Kleine, neu erschaffene Welten schweben im All: eine grüne mit Wasserfällen, eine Vulkanwelt, eine Eiswelt und eine Wüste / Small newly created worlds float in space: a green one with waterfalls, a volcanic world, an ice world and a desert" loading="lazy"></div>
+    <div class="platte system-text blau">
+      <p class="stempel" lang="de">Menü · Genesis</p><p class="stempel" lang="en">Menu · Genesis</p>
+      <h3 lang="de">Genesis</h3><h3 lang="en">Genesis</h3>
+      <p lang="de">Irgendwann baust du nicht mehr nur Schiffe, sondern ganze Welten. Forme Luft, Wasser, Wärme und Boden, siedle heimatlose Völker an, errichte Wahrzeichen und handle mit ihren Gaben.</p>
+      <p lang="en">Eventually you don't just build ships, you build whole worlds. Shape air, water, warmth and soil, settle peoples without a home, raise landmarks and trade their gifts.</p>
+      <ul class="merkmale" lang="de"><li>Vulkan, Eis, Wüste, Felsmond und mehr</li><li>Völker mit eigenen Wünschen</li></ul>
+      <ul class="merkmale" lang="en"><li>Volcanic, ice, desert, rock moon and more</li><li>Peoples with wishes of their own</li></ul>
+    </div>
+  </article>
+
+  <div class="weitere">
+    <p class="titel" lang="de">Und das ist erst der Anfang</p>
+    <p class="titel" lang="en">And that's just the start</p>
+    <ul lang="de"><li>Bordgarten</li><li>Crew</li><li>Handel</li><li>Waffen</li><li>Großziele</li><li>Reaktor</li><li>Labor</li><li>Sternkuppel</li><li>Funkraum</li><li>Sektorkarte</li><li>Staffeln</li><li>Bohrturm</li><li>Krabblernest</li><li>Rennbucht</li><li>Xenoarchiv</li><li>Siedlungsamt</li><li class="mehr">…</li></ul>
+    <ul lang="en"><li>Onboard garden</li><li>Crew</li><li>Trade</li><li>Weapons</li><li>Major targets</li><li>Reactor</li><li>Lab</li><li>Star dome</li><li>Radio room</li><li>Sector map</li><li>Squadrons</li><li>Drill tower</li><li>Crawler nest</li><li>Race bay</li><li>Xeno archive</li><li>Settlement office</li><li class="mehr">…</li></ul>
+  </div>
+</section>
+
 <!-- ---------- Werft ---------- -->
-<section class="abschnitt dunkel">
+<section class="abschnitt">
   <h2 lang="de">Zwölf Klassen. Ein Ziel.</h2>
   <h2 lang="en">Twelve classes. One goal.</h2>
-  <p class="vorspann" lang="de">Jede neue Schiffsklasse ist größer, stärker und bringt eine ganz neue Spielmechanik mit. Welche Schiffe nach dem Shuttle kommen, findest du selbst heraus.</p>
-  <p class="vorspann" lang="en">Every new ship class is bigger, stronger and brings a brand new game mechanic. Which ships come after the shuttle is for you to find out.</p>
+  <p class="vorspann" lang="de">Jede neue Schiffsklasse ist größer, stärker und bringt eine ganz neue Spielmechanik mit. Welche Schiffe nach dem Bomber kommen, findest du selbst heraus.</p>
+  <p class="vorspann" lang="en">Every new ship class is bigger, stronger and brings a brand new game mechanic. Which ships come after the bomber is for you to find out.</p>
   <ul class="werft">
     <li class="platte"><img src="bilder/00-drohne.webp" width="720" height="405" alt="Drohne / Drone" loading="lazy"><p class="titel"><span class="nr">01</span><span lang="de">Drohne</span><span lang="en">Drone</span></p></li>
     <li class="platte"><img src="bilder/01-shuttle.webp" width="720" height="405" alt="Shuttle / Shuttle" loading="lazy"><p class="titel"><span class="nr">02</span>Shuttle</p></li>
-        <li class="platte zu" aria-label="Gesperrt / Locked"><div class="fach" aria-hidden="true">?</div><p class="titel"><span class="nr">03</span><span lang="de">Gesperrt</span><span lang="en">Locked</span></p></li>
-    <li class="platte zu" aria-label="Gesperrt / Locked"><div class="fach" aria-hidden="true">?</div><p class="titel"><span class="nr">04</span><span lang="de">Gesperrt</span><span lang="en">Locked</span></p></li>
+    <li class="platte"><img src="bilder/02-jaeger.webp" width="720" height="405" alt="Jäger / Fighter" loading="lazy"><p class="titel"><span class="nr">03</span><span lang="de">Jäger</span><span lang="en">Fighter</span></p></li>
+    <li class="platte"><img src="bilder/03-bomber.webp" width="720" height="405" alt="Bomber / Bomber" loading="lazy"><p class="titel"><span class="nr">04</span>Bomber</p></li>
     <li class="platte zu" aria-label="Gesperrt / Locked"><div class="fach" aria-hidden="true">?</div><p class="titel"><span class="nr">05</span><span lang="de">Gesperrt</span><span lang="en">Locked</span></p></li>
     <li class="platte zu" aria-label="Gesperrt / Locked"><div class="fach" aria-hidden="true">?</div><p class="titel"><span class="nr">06</span><span lang="de">Gesperrt</span><span lang="en">Locked</span></p></li>
     <li class="platte zu" aria-label="Gesperrt / Locked"><div class="fach" aria-hidden="true">?</div><p class="titel"><span class="nr">07</span><span lang="de">Gesperrt</span><span lang="en">Locked</span></p></li>
@@ -149,6 +247,32 @@
     <li class="platte zu" aria-label="Gesperrt / Locked"><div class="fach" aria-hidden="true">?</div><p class="titel"><span class="nr">11</span><span lang="de">Gesperrt</span><span lang="en">Locked</span></p></li>
     <li class="platte zu" aria-label="Gesperrt / Locked"><div class="fach" aria-hidden="true">?</div><p class="titel"><span class="nr">12</span><span lang="de">Gesperrt</span><span lang="en">Locked</span></p></li>
   </ul>
+</section>
+
+<!-- ---------- So spielt es sich ---------- -->
+<section class="abschnitt dunkel">
+  <h2 lang="de">So spielt es sich</h2>
+  <h2 lang="en">How it plays</h2>
+  <p class="vorspann" lang="de">Escape the Stars ist ein Idle-Spiel für kurze Runden: ein paar Minuten am Tag, einhändig, auch nebenbei.</p>
+  <p class="vorspann" lang="en">Escape the Stars is an idle game for short sessions: a few minutes a day, one-handed, on the side.</p>
+  <div class="raster">
+    <div class="platte"><img src="bilder/symbol-uhr.webp" alt="" width="56" height="56" loading="lazy">
+      <p class="titel" lang="de">Ein paar Minuten am Tag</p><p class="titel" lang="en">A few minutes a day</p>
+      <p class="sub" lang="de">Reinschauen, abholen, entscheiden, weiterbauen. Jeden Tag gibt es etwas Neues zu kaufen.</p>
+      <p class="sub" lang="en">Check in, collect, decide, build on. There is something new to buy every day.</p></div>
+    <div class="platte"><img src="bilder/symbol-akku.webp" alt="" width="56" height="56" loading="lazy">
+      <p class="titel" lang="de">Läuft offline weiter</p><p class="titel" lang="en">Runs while offline</p>
+      <p class="sub" lang="de">Dein Schiff arbeitet weiter, während das Spiel geschlossen ist. Du verpasst nichts, wenn du ein paar Tage nicht spielst.</p>
+      <p class="sub" lang="en">Your ship keeps working while the game is closed. You miss nothing if you skip a few days.</p></div>
+    <div class="platte"><img src="bilder/symbol-piraten.webp" alt="" width="56" height="56" loading="lazy">
+      <p class="titel" lang="de">Große Momente</p><p class="titel" lang="en">Big moments</p>
+      <p class="sub" lang="de">Fallende Flaggschiffe, neue Schiffsklassen, der erste Hypersprung: Lange Arbeit zahlt sich sichtbar aus.</p>
+      <p class="sub" lang="en">Falling flagships, new ship classes, your first hyperjump: long work pays off where you can see it.</p></div>
+    <div class="platte"><img src="bilder/symbol-materie.webp" alt="" width="56" height="56" loading="lazy">
+      <p class="titel" lang="de">Nichts wird verraten</p><p class="titel" lang="en">Nothing is spoiled</p>
+      <p class="sub" lang="de">Was noch vor dir liegt, steht in fremder Schrift da. Es wird lesbar, sobald du so weit bist.</p>
+      <p class="sub" lang="en">What lies ahead is written in alien script. It becomes readable once you get there.</p></div>
+  </div>
 </section>
 
 <!-- ---------- Fair ---------- -->
@@ -162,6 +286,44 @@
       <div><dt lang="de">Konto nötig</dt><dt lang="en">Account needed</dt><dd lang="de">Nein</dd><dd lang="en">No</dd></div>
       <div><dt lang="de">Ohne Geld erreichbar</dt><dt lang="en">Free to reach</dt><dd lang="de">Alles</dd><dd lang="en">Everything</dd></div>
     </dl>
+    <p class="sub fair-satz" lang="de">Werbung kommt nur, wenn du sie selbst startest, und bringt dir dann eine Belohnung. Mit Geld geht es schneller, nie weiter: Alles im Spiel bekommst du auch durch Spielzeit.</p>
+    <p class="sub fair-satz" lang="en">Ads only play when you start them yourself, and they give you a reward. Money makes things faster, never further: everything in the game can be earned by playing.</p>
+  </div>
+</section>
+
+<!-- ---------- Fragen ---------- -->
+<section class="abschnitt dunkel" id="fragen">
+  <h2 lang="de">Fragen und Antworten</h2>
+  <h2 lang="en">Questions and answers</h2>
+  <div class="fragen" lang="de">
+    <details class="platte"><summary>Worum geht es in Escape the Stars?</summary><p>Du wurdest von der Erde entführt und fliehst mit einer kleinen Wartungsdrohne. Du fliegst Missionen, sammelst Schrott und baust damit dein Schiff aus. Was danach kommt, zeigt dir das Spiel, sobald du so weit bist.</p></details>
+    <details class="platte"><summary>Was heißt „Idle“?</summary><p>Das Spiel läuft weiter, auch wenn du nicht hinsiehst. Du triffst Entscheidungen, stößt Dinge an und kommst später wieder, um abzuholen und weiterzubauen. Du musst nie dauernd tippen.</p></details>
+    <details class="platte"><summary>Wie lange dauert das Spiel?</summary><p>Es ist auf sehr lange Zeit angelegt, auf Monate bis Jahre. Du verpasst nichts, wenn du ein paar Tage nicht spielst.</p></details>
+    <details class="platte"><summary>Kostet das Spiel Geld?</summary><p>Nein. Alles im Spiel bekommst du ohne Geld, allein durch Spielzeit. Wer möchte, kann Novasplitter kaufen oder das Spiel mit dem Supporter-Paket unterstützen. Damit geht es schneller, es gibt dafür aber nichts, was du nicht auch erspielen kannst.</p></details>
+    <details class="platte"><summary>Gibt es Werbung?</summary><p>Nur, wenn du willst. Unter einem eigenen Knopf kannst du dir freiwillig eine kurze Werbung ansehen und bekommst dafür Novasplitter oder eine Stunde Tempo-Schub. Ungefragt erscheint nie Werbung.</p></details>
+    <details class="platte"><summary>Brauche ich Internet oder ein Konto?</summary><p>Nein. Das Spiel läuft auch offline und ohne Konto. Wer möchte, kann seinen Spielstand in der Cloud sichern und in der Bestenliste mitspielen.</p></details>
+  </div>
+  <div class="fragen" lang="en">
+    <details class="platte"><summary>What is Escape the Stars about?</summary><p>You were abducted from Earth and escape in a small maintenance drone. You fly missions, collect scrap and use it to build up your ship. What comes next, the game shows you once you get there.</p></details>
+    <details class="platte"><summary>What does “idle” mean?</summary><p>The game keeps running even when you aren't looking. You make decisions, set things in motion and come back later to collect and build on. You never have to tap all the time.</p></details>
+    <details class="platte"><summary>How long does the game last?</summary><p>It is built for a very long time, months to years. You miss nothing if you skip a few days.</p></details>
+    <details class="platte"><summary>Does the game cost money?</summary><p>No. You can get everything in the game without money, just by playing. If you like, you can buy Nova shards or support the game with the Supporter pack. That makes things faster, but there is nothing you couldn't also earn by playing.</p></details>
+    <details class="platte"><summary>Are there ads?</summary><p>Only if you want them. Under its own button you can choose to watch a short ad and get Nova shards or an hour of speed boost for it. Ads never appear unasked.</p></details>
+    <details class="platte"><summary>Do I need internet or an account?</summary><p>No. The game runs offline and without an account. If you like, you can back up your save in the cloud and join the leaderboard.</p></details>
+  </div>
+</section>
+
+<!-- ---------- Community ---------- -->
+<section class="abschnitt">
+  <div class="platte gemeinschaft">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M19.5 5.3A17 17 0 0 0 15.3 4l-.5 1.1a15.6 15.6 0 0 0-5.6 0L8.7 4a17 17 0 0 0-4.2 1.3C1.8 9.3 1.1 13.2 1.4 17a17 17 0 0 0 5.2 2.6l1.1-1.8c-.6-.2-1.2-.5-1.8-.9l.4-.3a12.2 12.2 0 0 0 11.4 0l.4.3c-.6.4-1.2.7-1.8.9l1.1 1.8a17 17 0 0 0 5.2-2.6c.4-4.4-.7-8.3-3.1-11.7M8.7 14.7c-1 0-1.9-1-1.9-2.1s.8-2.1 1.9-2.1 1.9 1 1.9 2.1-.8 2.1-1.9 2.1m6.6 0c-1 0-1.9-1-1.9-2.1s.8-2.1 1.9-2.1 1.9 1 1.9 2.1-.8 2.1-1.9 2.1"/></svg>
+    <div>
+      <p class="titel" lang="de">Flieg nicht allein</p><p class="titel" lang="en">Don't fly alone</p>
+      <p class="sub" lang="de">Auf Discord gibt es Neuigkeiten zu jeder Version, Hilfe von anderen Kapitänen und als Erstes den Link zum Play Store.</p>
+      <p class="sub" lang="en">On Discord you get news on every version, help from other captains, and the Play Store link first.</p>
+    </div>
+    <a class="btn alien" href="https://discord.gg/UJYEcutspw" lang="de">Discord beitreten</a>
+    <a class="btn alien" href="https://discord.gg/UJYEcutspw" lang="en">Join the Discord</a>
   </div>
 </section>
 
@@ -196,6 +358,13 @@
   </div>
 </section>
 </main>
+
+<dialog class="gross" aria-label="Screenshot">
+  <img src="screenshots/de-missionen.webp" alt="" width="824" height="1784" loading="lazy">
+  <button class="zu" type="button" aria-label="Schließen / Close">×</button>
+  <button class="vor" type="button" aria-label="Weiter / Next">›</button>
+  <button class="zurueck" type="button" aria-label="Zurück / Back">‹</button>
+</dialog>
 
 <footer class="fuss">
   <span>© 2026 Tobias Schönbeck</span>
