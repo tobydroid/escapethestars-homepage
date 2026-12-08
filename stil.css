@@ -102,9 +102,9 @@ html.wahl[data-sprache='de'] [lang='en']:not(html), html.wahl[data-sprache='en']
 
 
 /* ---------- Werbeseite: Hero mit Titelbild ---------- */
-.hero { position: relative; min-height: min(92svh, 860px); display: grid; align-items: end; overflow: hidden; background: #07050c; }
-.hero > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 72% 50%; }
-.hero::before { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(7, 5, 12, 0.88) 0%, rgba(7, 5, 12, 0.55) 38%, rgba(7, 5, 12, 0) 62%), linear-gradient(transparent 55%, rgba(11, 10, 9, 0.9)); }
+.hero { position: relative; min-height: min(92svh, 860px); display: grid; align-items: end; overflow: hidden; }
+.hero > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 72% 50%; -webkit-mask-image: linear-gradient(#000 62%, transparent); mask-image: linear-gradient(#000 62%, transparent); }
+.hero::before { content: ''; position: absolute; inset: 0; background: linear-gradient(transparent 55%, rgba(11, 10, 9, 0.7)); }
 .hero-text { position: relative; z-index: 1; max-width: 1080px; width: 100%; margin: 0 auto; padding: 64px 22px 64px; display: grid; justify-items: start; gap: 16px; }
 .hero h1 { margin: 0; font-family: var(--stencil); font-weight: 800; font-size: clamp(56px, 10vw, 128px); line-height: 0.86; letter-spacing: 0.02em; text-transform: uppercase; color: var(--bone); text-shadow: 0 4px 0 rgba(0, 0, 0, 0.55); }
 .hero h1 span { display: block; color: var(--hazard); }
@@ -115,7 +115,7 @@ html.wahl[data-sprache='de'] [lang='en']:not(html), html.wahl[data-sprache='en']
 @media (max-width: 700px) {
   .hero { min-height: 0; align-items: stretch; }
   .hero > img { position: relative; height: auto; aspect-ratio: 4 / 3; object-position: 58% 50%; }
-  .hero::before { background: linear-gradient(transparent 38%, rgba(7, 5, 12, 0.95) 56%, rgba(11, 10, 9, 0.98)); }
+  .hero::before { background: linear-gradient(transparent 38%, rgba(11, 10, 9, 0.92) 56%, rgba(11, 10, 9, 0.7)); }
   .hero { display: block; }
   .hero-text { margin-top: -36px; padding: 0 18px 44px; }
 }
@@ -218,6 +218,8 @@ html:not(.wahl) .fuss [lang='de'] + [lang='en']::before { content: '/'; display:
 
 /* Zahlenleiste unter dem Titel: Typenschild-Ziffern */
 .zahlen { max-width: 1080px; margin: 0 auto; padding: 0 18px; position: relative; z-index: 2; }
+/* Gleiche Abdunklung wie .dunkel, über die ganze Breite, damit Titelbild und „Das Spiel“ ohne Kante ineinander laufen */
+.zahlen::before { content: ''; position: absolute; inset: var(--zahlen-oben, 0) 0 0; z-index: -1; background: rgba(11, 10, 9, 0.7); box-shadow: 0 0 0 100vmax rgba(11, 10, 9, 0.7); clip-path: inset(0 -100vmax); }
 .zahlen ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 0; padding: 0; list-style: none; }
 .zahlen li { display: flex; flex-direction: column; gap: 2px; padding: 12px 14px 12px; border: 1px solid var(--edge); border-radius: 3px; background: linear-gradient(178deg, rgba(53, 50, 46, 0.92), rgba(36, 34, 32, 0.92)); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 8px 20px rgba(0, 0, 0, 0.55); }
 .zahlen li:last-child { grid-column: 1 / -1; }
@@ -225,7 +227,7 @@ html:not(.wahl) .fuss [lang='de'] + [lang='en']::before { content: '/'; display:
 .zahlen b small { font-size: 24px; margin-left: 2px; }
 .zahlen span { font-size: 14.5px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--dim); line-height: 1.25; }
 @media (min-width: 760px) {
-  .zahlen { margin-top: -38px; }
+  .zahlen { margin-top: -38px; --zahlen-oben: 38px; }
   .zahlen ul { grid-template-columns: repeat(5, minmax(0, 1fr)); }
   .zahlen li:last-child { grid-column: auto; }
 }
