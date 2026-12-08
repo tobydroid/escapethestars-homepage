@@ -315,3 +315,11 @@ dialog.gross .zurueck { left: 14px; top: 50%; translate: 0 -50%; }
 .gemeinschaft > svg { width: 46px; height: 46px; color: var(--alien); }
 .gemeinschaft .sub { max-width: 52ch; margin-top: 4px; }
 @media (min-width: 760px) { .gemeinschaft { grid-template-columns: auto 1fr auto; align-items: center; gap: 22px; } }
+
+/* Einwilligung zur Statistik (statistik.js): unten fest, Ablehnen und Zustimmen gleich groß und gleich auffällig */
+.statistik-hinweis { position: fixed; z-index: 50; left: max(12px, env(safe-area-inset-left)); right: max(12px, env(safe-area-inset-right)); bottom: max(12px, env(safe-area-inset-bottom)); max-width: 640px; margin: 0 auto; padding: 16px 18px; background: var(--plate); border: 1px solid var(--edge); box-shadow: 0 8px 30px rgba(0, 0, 0, .6); color: var(--bone); font: 16px/1.45 var(--body); }
+.statistik-hinweis p { margin: 0 0 12px; }
+.statistik-hinweis a { color: var(--hazard); }
+.statistik-hinweis .knoepfe { display: flex; gap: 10px; }
+.statistik-hinweis button { flex: 1; min-height: 44px; padding: 8px 14px; background: var(--plate-hi); border: 1px solid var(--edge); color: var(--bone); font: 600 16px var(--body); letter-spacing: .02em; cursor: pointer; }
+.statistik-hinweis button:hover, .statistik-hinweis button:focus-visible { border-color: var(--hazard); outline: none; }
