@@ -29,7 +29,7 @@
 <link rel="icon" href="icon.png">
 <link rel="preload" href="schrift/stencil-800.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="bilder/hero.webp" as="image">
-<link rel="stylesheet" href="stil.css">
+<link rel="stylesheet" href="stil.css?v=16">
 <script src="sprache.js"></script>
 <script src="statistik.js"></script>
 <script src="galerie.js" defer></script>
@@ -330,7 +330,8 @@
 </section>
 
 <!-- ---------- Download ---------- -->
-<section class="abschnitt download dunkel" id="download">
+<div class="dunkel">
+<section class="abschnitt download" id="download">
   <img class="erde" src="bilder/erde-hand.webp" width="1250" height="1600" alt="Ein rostiger Raumanzug-Handschuh greift nach der kleinen, fernen Erde" lang="de" loading="lazy">
   <img class="erde" src="bilder/erde-hand.webp" width="1250" height="1600" alt="A rusty space suit glove reaches for the small, distant Earth" lang="en" loading="lazy">
   <h2 lang="de">Hol dir das Spiel und finde zurück zur Erde</h2>
@@ -359,6 +360,15 @@
     </div>
   </div>
 </section>
+<!-- ---------- Studio ---------- -->
+<section class="studio" id="studio">
+  <h2><img class="schriftzug" src="bilder/studio-schriftzug.webp" width="1400" height="353" alt="Kometrik GameStudio" loading="lazy"></h2>
+  <p class="vorspann" lang="de">Escape the Stars ist das erste Spiel von Kometrik GameStudio, einem kleinen, unabhängigen Studio aus Deutschland.</p>
+  <p class="vorspann" lang="en">Escape the Stars is the first game by Kometrik GameStudio, a small independent studio from Germany.</p>
+  <img class="hand" src="bilder/studio-hand.webp" width="2560" height="1440" alt="Eine gepanzerte Hand hält eine leuchtende Galaxie" lang="de" loading="lazy">
+  <img class="hand" src="bilder/studio-hand.webp" width="2560" height="1440" alt="An armoured hand holds a glowing galaxy" lang="en" loading="lazy">
+</section>
+</div>
 </main>
 
 <dialog class="gross" aria-label="Screenshot">
@@ -371,7 +381,7 @@
 <footer class="fuss">
   <span>© 2026 Tobias Schönbeck</span>
   <a href="mailto:escapethestars.support@gmail.com">escapethestars.support@gmail.com</a>
-  <span class="rechts"><a href="impressum.html" lang="de">Impressum</a><a href="impressum.html" lang="en">Legal notice</a> · <a href="datenschutz.html" lang="de">Datenschutz</a><a href="datenschutz.html" lang="en">Privacy Policy</a> · <a href="konto-loeschen.html" lang="de">Konto löschen</a><a href="konto-loeschen.html" lang="en">Delete account</a></span>
+  <span class="rechts"><a href="impressum.html" lang="de">Impressum</a><a href="impressum.html" lang="en">Legal notice</a> · <a href="datenschutz.html" lang="de">Datenschutz</a><a href="datenschutz.html" lang="en">Privacy Policy</a> · <a href="konto-loeschen.html" lang="de">Konto löschen</a><a href="konto-loeschen.html" lang="en">Delete account</a> · <a href="nutzungsbedingungen.html" lang="de">Nutzungsbedingungen</a><a href="nutzungsbedingungen.html" lang="en">Terms of Use</a></span>
 </footer>
 </body>
 </html>
